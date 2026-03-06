@@ -166,45 +166,12 @@ MEM_ALERT_THRESHOLD   = 80.0 # % memory before alerting
 
 Change them to suit your environment.
 
----
+---s
 
 ## Stopping the sample stack
 
 ```bash
 docker-compose down
-```
-
----
-
-## Project structure
-
-```
-docker-health-monitor/
-├── monitor.py          # main monitoring script
-├── docker-compose.yml  # sample stack for testing
-├── README.md
-└── .gitignore
-```
-
----
-
-## Pushing to GitHub
-
-```bash
-git init
-git add monitor.py docker-compose.yml README.md .gitignore
-git commit -m "Initial commit: Docker Health Monitor"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/docker-health-monitor.git
-git push -u origin main
-```
-
----
-
-## Suggested GitHub description
-
-```
-Command-line Docker container monitor that tracks health, detects crash loops, alerts on high resource usage, and auto-restarts unhealthy containers.
 ```
 
 ---
