@@ -1,0 +1,38 @@
+version: "3.8"
+
+# Sample stack to test the monitor with.
+# Includes nginx, a simple web app, and a Redis instance.
+# Run with: docker-compose up -d
+
+services:
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  whoami:
+    image: traefik/whoami
+    container_name: whoami
+    ports:
+      - "8081:80"
+    restart: unless-stopped
